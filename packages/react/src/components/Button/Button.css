@@ -8,8 +8,9 @@
   border: 0;
   background: none;
   color: var(--ar-color-text-default);
-  font-family: var(--ar-edition-font-heading);
-  font-size: var(--ar-font-size-lg);
+  font-family: var(--ar-edition-font-body);
+  font-size: var(--ar-font-size-md);
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
   isolation: isolate;
@@ -38,8 +39,8 @@
 .ar-button--primary { color: var(--ar-color-text-on-action); }
 .ar-button--ghost { text-decoration: underline wavy var(--ar-color-action-primary) 1.5px; text-underline-offset: 6px; }
 
-.ar-button--sm { min-height: 36px; padding: 0 var(--ar-space-3); font-size: var(--ar-font-size-md); }
-.ar-button--lg { min-height: 56px; padding: 0 var(--ar-space-8); font-size: var(--ar-font-size-xl); }
+.ar-button--sm { min-height: 36px; padding: 0 var(--ar-space-3); font-size: var(--ar-font-size-sm); }
+.ar-button--lg { min-height: 56px; padding: 0 var(--ar-space-8); font-size: var(--ar-font-size-lg); }
 
 /* Press: the button drops onto its shadow with a little wiggle. */
 .ar-button:not(:disabled):hover { transform: rotate(-1deg); }

@@ -17,8 +17,8 @@
     },
     "font": {
       "$type": "fontFamily",
-      "heading": { "$value": ["Patrick Hand", "Comic Neue", "cursive"], "$description": "Placeholder until Tracy picks or makes a hand-lettered face" },
-      "body":    { "$value": ["Inter", "system-ui", "sans-serif"] }
+      "heading": { "$value": ["Instrument Serif", "Georgia", "serif"], "$description": "Classic serif for headings; the hand-drawn art carries the handmade feel" },
+      "body":    { "$value": ["Instrument Sans", "system-ui", "sans-serif"], "$description": "Buttons, inputs, labels and body text" }
     },
     "shadow": {
       "$type": "dimension",
