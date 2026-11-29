@@ -1,0 +1,19 @@
+{
+  "name": "@artroom/tokens",
+  "version": "0.0.1",
+  "description": "Design tokens for Artroom, in W3C format, built to CSS variables and JS.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "src"],
+  "exports": {
+    "./css": "./dist/css/artroom.css",
+    "./css/*": "./dist/css/*",
+    "./json": "./dist/json/tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.0.0"
+  }
+}

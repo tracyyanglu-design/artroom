@@ -1,0 +1,31 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas":  { "$value": "{color.paper.night}" },
+      "surface": { "$value": "{color.paper.charcoal}" },
+      "sunken":  { "$value": "{color.ink.900}" }
+    },
+    "text": {
+      "default":    { "$value": "{color.paper.cream}" },
+      "muted":      { "$value": "{color.ink.300}" },
+      "on-action":  { "$value": "{color.ink.900}" }
+    },
+    "line": {
+      "default": { "$value": "{color.paper.cream}", "$description": "Chalk-like line on dark paper" },
+      "subtle":  { "$value": "{color.ink.500}" }
+    },
+    "action": {
+      "primary":        { "$value": "{color.tomato.500}" },
+      "primary-strong": { "$value": "{color.tomato.100}" },
+      "primary-soft":   { "$value": "{color.tomato.700}" }
+    },
+    "focus": { "$value": "{color.cobalt.100}" },
+    "feedback": {
+      "success": { "$value": "{color.leaf.100}" },
+      "warning": { "$value": "{color.sun.100}" },
+      "danger":  { "$value": "{color.tomato.100}" },
+      "info":    { "$value": "{color.cobalt.100}" }
+    }
+  }
+}

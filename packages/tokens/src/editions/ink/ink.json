@@ -1,0 +1,28 @@
+{
+  "edition": {
+    "$description": "Ink edition: fine wobbly pen lines on cream paper. Other editions (watercolor, linocut...) replace this file only.",
+    "name": { "$type": "other", "$value": "ink" },
+    "stroke": {
+      "$type": "dimension",
+      "fine":    { "$value": "1.5px" },
+      "regular": { "$value": "2px" },
+      "marker":  { "$value": "3px" }
+    },
+    "wobble": {
+      "$type": "number",
+      "$description": "How loose the hand-drawn line is, 0 = straight. Used to pick border artwork.",
+      "none":   { "$value": 0 },
+      "subtle": { "$value": 1 },
+      "loose":  { "$value": 2 }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "heading": { "$value": ["Patrick Hand", "Comic Neue", "cursive"], "$description": "Placeholder until Tracy picks or makes a hand-lettered face" },
+      "body":    { "$value": ["Inter", "system-ui", "sans-serif"] }
+    },
+    "shadow": {
+      "$type": "dimension",
+      "offset": { "$value": "3px", "$description": "Offset 'ink shadow' under raised elements" }
+    }
+  }
+}

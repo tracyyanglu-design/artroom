@@ -1,0 +1,23 @@
+{
+  "name": "@artroom/react",
+  "version": "0.0.1",
+  "description": "Hand-drawn React components for Artroom.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./styles.css": "./dist/index.css"
+  },
+  "sideEffects": ["**/*.css"],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "@artroom/tokens": "*"
+  },
+  "scripts": {
+    "build": "vite build"
+  }
+}
