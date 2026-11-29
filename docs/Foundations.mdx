@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations" />
+
+export const Section = ({ title, rule, children }) => (
+  <section style={{ margin: '48px 0' }}>
+    <h2 style={{ fontFamily: 'var(--ar-edition-font-heading)', fontWeight: 400, fontSize: 32, margin: '0 0 4px', border: 0 }}>{title}</h2>
+    <p style={{ color: 'var(--ar-color-text-muted)', maxWidth: 640, margin: '0 0 24px' }}><strong>Draft rule:</strong> {rule}</p>
+    {children}
+  </section>
+);
+
+export const Swatch = ({ token, name, use }) => (
+  <div style={{ width: 160 }}>
+    <div style={{ height: 64, borderRadius: 10, background: `var(--ar-color-${token})`, border: '1.5px solid var(--ar-color-line-default)' }} />
+    <div style={{ fontWeight: 500, marginTop: 8 }}>{name}</div>
+    <div style={{ fontSize: 13, color: 'var(--ar-color-text-muted)' }}>{use}</div>
+    <code style={{ fontSize: 11 }}>--ar-color-{token}</code>
+  </div>
+);
+
+export const Grid = ({ children }) => <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>{children}</div>;
+
+export const TypeRow = ({ name, font, size, lh, italic, upper, weight = 400, use }) => (
+  <div style={{ display: 'flex', gap: 24, alignItems: 'baseline', padding: '10px 0', borderTop: '1px solid var(--ar-color-line-subtle)', flexWrap: 'wrap' }}>
+    <div style={{ width: 160, fontSize: 13 }}><strong>{name}</strong><br />{size}/{lh}</div>
+    <div style={{ flex: 1, minWidth: 240, fontFamily: `var(--ar-edition-font-${font})`, fontSize: size, lineHeight: `${lh}px`, fontStyle: italic ? 'italic' : 'normal', textTransform: upper ? 'uppercase' : 'none', letterSpacing: upper ? '0.06em' : 0, fontWeight: weight }}>
+      {upper ? 'Sunday, Nov 29 · Today’s prompt' : 'Draw a little every day'}
+    </div>
+    <div style={{ width: 200, fontSize: 13, color: 'var(--ar-color-text-muted)' }}>{use}</div>
+  </div>
+);
+
+export const Lift = ({ name, level, use }) => (
+  <div style={{ width: 220, padding: 20, borderRadius: 12, background: 'var(--ar-color-bg-surface)', border: '2px solid var(--ar-color-line-default)', boxShadow: `var(--ar-edition-elevation-${level}) var(--ar-edition-elevation-${level}) 0 var(--ar-color-line-default)` }}>
+    <div style={{ fontFamily: 'var(--ar-edition-font-heading)', fontSize: 24 }}>{name}</div>
+    <div style={{ fontSize: 13, color: 'var(--ar-color-text-muted)' }}>{use}</div>
+  </div>
+);
+
+# Foundations
+
+The values behind every Artroom component. They match the Variables in the
+[Artroom Ink Figma file](https://www.figma.com/design/no7fV9h1UeSdzKZWgT8KeF). Rules marked Draft are still being decided.
+Use the **Paper** toolbar button to see night paper.
+
+<Section title="Color" rule="Ink and paper do most of the work. Use tomato for one primary action per screen. Feedback colors are for status only, never decoration. Text on tomato is always dark ink.">
+  <Grid>
+    <Swatch token="bg-canvas" name="Canvas" use="Page background" />
+    <Swatch token="bg-surface" name="Surface" use="Cards, sheets, inputs" />
+    <Swatch token="bg-sunken" name="Sunken" use="Wells, code, tracks" />
+    <Swatch token="line-default" name="Ink line" use="Outlines, shadows, body text" />
+    <Swatch token="text-muted" name="Muted text" use="Hints, captions" />
+    <Swatch token="action-primary" name="Primary action" use="One main action per screen" />
+    <Swatch token="action-primary-soft" name="Primary soft" use="Selected chips, highlights" />
+    <Swatch token="focus" name="Focus" use="Keyboard focus ring only" />
+    <Swatch token="feedback-success" name="Success" use="Saved, done" />
+    <Swatch token="feedback-warning" name="Warning" use="Needs attention" />
+    <Swatch token="feedback-danger" name="Danger" use="Errors, delete" />
+    <Swatch token="feedback-info" name="Info" use="Tips, neutral notices" />
+  </Grid>
+</Section>
+
+<Section title="Type" rule="Instrument Serif for headings and moments of personality. Instrument Sans for anything you press, type into or read in bulk. Never set the serif below 20px.">
+  <TypeRow name="Display" font="heading" size={40} lh={44} use="Hero moments, one per screen" />
+  <TypeRow name="Title" font="heading" size={32} lh={36} use="Screen titles" />
+  <TypeRow name="Heading" font="heading" size={24} lh={30} use="Card and section titles" />
+  <TypeRow name="Quote" font="heading" size={20} lh={28} italic use="Prompts, pull quotes" />
+  <TypeRow name="Body" font="body" size={16} lh={24} use="Paragraphs, descriptions" />
+  <TypeRow name="Body small" font="body" size={14} lh={20} use="Secondary text, list details" />
+  <TypeRow name="Label" font="body" size={14} lh={16} weight={500} use="Buttons, inputs, tabs" />
+  <TypeRow name="Caption" font="body" size={12} lh={16} weight={500} upper use="Dates, eyebrows, metadata" />
+</Section>
+
+<Section title="Spacing" rule="4px base. Inside components 8 to 16. Between related items 12 to 16. Between sections 32 to 48. Every tap target is at least 44px.">
+  <div style={{ display: 'flex', gap: 20, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+    {['1','2','3','4','5','6','8','10','12','16'].map((k) => (
+      <div key={k} style={{ textAlign: 'center', fontSize: 12 }}>
+        <div style={{ width: 24, height: `var(--ar-space-${k})`, background: 'var(--ar-color-action-primary-soft)', border: '1.5px solid var(--ar-color-line-default)', borderRadius: 3, margin: '0 auto 6px' }} />
+        {k}
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section title="Elevation" rule="Shadows are ink, not light: a flat offset with no blur. Flat for content on the page. Raised (3px) for things you press or pick up. Floating (6px) for things above the page.">
+  <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+    <Lift name="Flat" level="flat" use="Text, lists, dividers" />
+    <Lift name="Raised" level="raised" use="Buttons, cards, chips" />
+    <Lift name="Floating" level="floating" use="Bottom sheets, modals, toasts" />
+  </div>
+</Section>
+
+<Section title="Motion" rule="Things move like paper and pen, and only when it means something. Everything else stays still. With reduced motion on: no wiggle, no draw-in, short fades only.">
+
+  <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+    <thead><tr><th style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>Moment</th><th style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>What happens</th><th style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>Tokens</th></tr></thead>
+    <tbody>
+      <tr><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><strong>Press</strong></td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>The element drops onto its ink shadow</td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><code>duration-fast, easing-wiggle</code></td></tr>
+      <tr><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><strong>Hover</strong></td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>A slight tilt, about 1 degree</td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><code>duration-fast, easing-wiggle</code></td></tr>
+      <tr><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><strong>Appear</strong></td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>The outline draws itself in</td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><code>duration-draw, easing-out</code></td></tr>
+      <tr><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><strong>Move</strong></td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>Sheets and modals slide, no bounce</td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><code>duration-base, easing-out</code></td></tr>
+      <tr><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><strong>Celebrate</strong></td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}>Scribble confetti, at most once per flow</td><td style={{ textAlign: 'left', padding: '10px 16px 10px 0', borderTop: '1px solid var(--ar-color-line-subtle)' }}><code>duration-slow, easing-wiggle</code></td></tr>
+    </tbody>
+  </table>
+</Section>
