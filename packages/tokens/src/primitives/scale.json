@@ -1,0 +1,50 @@
+{
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "1": { "$value": "4px" },
+    "2": { "$value": "8px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "5": { "$value": "20px" },
+    "6": { "$value": "24px" },
+    "8": { "$value": "32px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "sm": { "$value": "6px" },
+    "md": { "$value": "12px" },
+    "lg": { "$value": "20px" },
+    "full": { "$value": "999px" }
+  },
+  "size": {
+    "$type": "dimension",
+    "tap-min": { "$value": "44px", "$description": "Minimum touch target" }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "xs": { "$value": "12px" },
+    "sm": { "$value": "14px" },
+    "md": { "$value": "16px" },
+    "lg": { "$value": "20px" },
+    "xl": { "$value": "24px" },
+    "2xl": { "$value": "32px" },
+    "3xl": { "$value": "40px" }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": "120ms" },
+    "base": { "$value": "200ms" },
+    "slow": { "$value": "400ms" },
+    "draw": { "$value": "700ms", "$description": "Line draws itself in" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "out": { "$value": [0.2, 0.8, 0.2, 1] },
+    "wiggle": { "$value": [0.34, 1.56, 0.64, 1], "$description": "Slight overshoot for a hand-made wobble" }
+  }
+}

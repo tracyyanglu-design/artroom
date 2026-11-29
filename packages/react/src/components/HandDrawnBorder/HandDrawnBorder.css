@@ -1,0 +1,24 @@
+.ar-hdb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ar-hdb path {
+  stroke-width: var(--ar-hdb-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ar-hdb--draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ar-hdb-draw var(--ar-duration-draw) var(--ar-easing-out) forwards;
+}
+@keyframes ar-hdb-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-hdb--draw path { animation: none; stroke-dashoffset: 0; }
+}

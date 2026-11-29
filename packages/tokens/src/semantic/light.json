@@ -1,0 +1,31 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas":  { "$value": "{color.paper.cream}" },
+      "surface": { "$value": "{color.paper.white}" },
+      "sunken":  { "$value": "{color.ink.50}" }
+    },
+    "text": {
+      "default":    { "$value": "{color.ink.900}" },
+      "muted":      { "$value": "{color.ink.500}" },
+      "on-action":  { "$value": "{color.ink.900}", "$description": "Dark ink on tomato passes WCAG AA; white does not" }
+    },
+    "line": {
+      "default": { "$value": "{color.ink.900}", "$description": "The hand-drawn ink line" },
+      "subtle":  { "$value": "{color.ink.300}" }
+    },
+    "action": {
+      "primary":        { "$value": "{color.tomato.500}" },
+      "primary-strong": { "$value": "{color.tomato.700}" },
+      "primary-soft":   { "$value": "{color.tomato.100}" }
+    },
+    "focus": { "$value": "{color.cobalt.500}" },
+    "feedback": {
+      "success": { "$value": "{color.leaf.700}" },
+      "warning": { "$value": "{color.sun.700}" },
+      "danger":  { "$value": "{color.tomato.700}" },
+      "info":    { "$value": "{color.cobalt.700}" }
+    }
+  }
+}

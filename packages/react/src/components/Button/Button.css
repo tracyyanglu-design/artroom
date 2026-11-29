@@ -1,0 +1,74 @@
+.ar-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ar-size-tap-min);
+  padding: 0 var(--ar-space-5);
+  border: 0;
+  background: none;
+  color: var(--ar-color-text-default);
+  font-family: var(--ar-edition-font-body);
+  font-size: var(--ar-font-size-md);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--ar-duration-fast) var(--ar-easing-wiggle);
+  -webkit-tap-highlight-color: transparent;
+}
+.ar-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-space-2);
+}
+/* Offset "ink shadow": a flat block of ink behind the shape, like a print. */
+.ar-button__shadow {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--ar-edition-shadow-offset), var(--ar-edition-shadow-offset));
+  background: var(--ar-color-line-default);
+  border-radius: var(--ar-radius-md);
+  z-index: -1;
+  transition: transform var(--ar-duration-fast) var(--ar-easing-wiggle);
+}
+.ar-button .ar-hdb { z-index: -1; }
+
+.ar-button--primary { color: var(--ar-color-text-on-action); }
+.ar-button--ghost { text-decoration: underline wavy var(--ar-color-action-primary) 1.5px; text-underline-offset: 6px; }
+
+.ar-button--sm { min-height: 36px; padding: 0 var(--ar-space-3); font-size: var(--ar-font-size-sm); }
+.ar-button--lg { min-height: 56px; padding: 0 var(--ar-space-8); font-size: var(--ar-font-size-lg); }
+
+/* Press: the button drops onto its shadow with a little wiggle. */
+.ar-button:not(:disabled):hover { transform: rotate(-1deg); }
+.ar-button:not(:disabled):active { transform: translate(var(--ar-edition-shadow-offset), var(--ar-edition-shadow-offset)); }
+.ar-button:not(:disabled):active .ar-button__shadow { transform: translate(0, 0); }
+
+/* Focus stays crisp and obvious, never hand-drawn. */
+.ar-button:focus-visible {
+  outline: 3px solid var(--ar-color-focus);
+  outline-offset: 4px;
+  border-radius: var(--ar-radius-md);
+}
+
+.ar-button:disabled { cursor: not-allowed; opacity: 0.45; }
+.ar-button.is-loading { cursor: progress; opacity: 1; }
+
+.ar-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50% 45% 55% 40%;
+  animation: ar-scribble-spin 0.8s linear infinite;
+}
+@keyframes ar-scribble-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-button, .ar-button__shadow { transition: none; }
+  .ar-button:not(:disabled):hover { transform: none; }
+  .ar-button__spinner { animation-duration: 2.4s; }
+}

@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+<h1 style={{ fontFamily: 'var(--ar-edition-font-heading)', fontWeight: 400, fontSize: 56 }}>Artroom</h1>
+
+A hand-drawn UI kit, released as a series of art-medium editions.
+The components are built once. Each edition (Ink, Watercolor, Linocut and more) swaps only the medium:
+colors, paper and fill textures, hand-drawn artwork, the heading typeface and motion.
+
+**Current edition: Ink.** Fine wobbly pen lines on cream paper, set in Instrument Serif and Instrument Sans.
+The type stays classic so the hand-drawn artwork carries the handmade feel.
+
+## What stays clean
+
+Hand-drawn is the look, not an excuse. Body text, inputs and focus rings stay crisp,
+touch targets are at least 44px, colors meet WCAG AA, and all motion respects reduced-motion settings.
+
+## Tokens
+
+Three tiers, built from `packages/tokens/src` with Style Dictionary:
+
+1. **Primitives**: raw values (ink and paper colors, spacing, radius, durations).
+2. **Semantic**: what a value means (`--ar-color-bg-canvas`, `--ar-color-action-primary`), with light and dark paper.
+3. **Edition**: the medium (`--ar-edition-stroke-regular`, `--ar-edition-font-heading`, `--ar-edition-shadow-offset`).
+
+Use the **Paper** button in the toolbar to switch between cream and night paper.
+
+> The outlines are placeholder artwork until the real scanned ink borders replace them.

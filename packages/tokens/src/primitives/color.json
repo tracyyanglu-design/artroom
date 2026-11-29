@@ -1,0 +1,40 @@
+{
+  "color": {
+    "$type": "color",
+    "ink": {
+      "50":  { "$value": "#f4f3f1" },
+      "100": { "$value": "#e4e2de" },
+      "300": { "$value": "#a9a59e" },
+      "500": { "$value": "#6b665e" },
+      "700": { "$value": "#3a3631" },
+      "900": { "$value": "#1c1a17" }
+    },
+    "paper": {
+      "cream": { "$value": "#fbf7ef" },
+      "white": { "$value": "#ffffff" },
+      "kraft": { "$value": "#e9dcc4" },
+      "night": { "$value": "#1f1d1a" },
+      "charcoal": { "$value": "#2a2824" }
+    },
+    "tomato": {
+      "100": { "$value": "#fde4de" },
+      "500": { "$value": "#e8553a" },
+      "700": { "$value": "#b23a22" }
+    },
+    "cobalt": {
+      "100": { "$value": "#e1e8fb" },
+      "500": { "$value": "#3a5fd9" },
+      "700": { "$value": "#2a44a3" }
+    },
+    "leaf": {
+      "100": { "$value": "#e0f2e4" },
+      "500": { "$value": "#3f9a57" },
+      "700": { "$value": "#2c6e3d" }
+    },
+    "sun": {
+      "100": { "$value": "#fdf1cc" },
+      "500": { "$value": "#f2b824" },
+      "700": { "$value": "#a87a08" }
+    }
+  }
+}
