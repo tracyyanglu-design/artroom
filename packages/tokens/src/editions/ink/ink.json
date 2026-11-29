@@ -20,9 +20,12 @@
       "heading": { "$value": ["Instrument Serif", "Georgia", "serif"], "$description": "Classic serif for headings; the hand-drawn art carries the handmade feel" },
       "body":    { "$value": ["Instrument Sans", "system-ui", "sans-serif"], "$description": "Buttons, inputs, labels and body text" }
     },
-    "shadow": {
+    "elevation": {
       "$type": "dimension",
-      "offset": { "$value": "3px", "$description": "Offset 'ink shadow' under raised elements" }
+      "$description": "Shadows are ink, not light: a flat offset with no blur.",
+      "flat":     { "$value": "0px", "$description": "Content on the page: text, lists, dividers" },
+      "raised":   { "$value": "3px", "$description": "Things you press or pick up: buttons, cards, chips" },
+      "floating": { "$value": "6px", "$description": "Things above the page: sheets, modals, toasts" }
     }
   }
 }
